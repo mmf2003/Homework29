@@ -1,0 +1,24 @@
+{
+    "name": "homework29",
+    "version": "1.0.0",
+    "description": "",
+    "homepage": "https://github.com/mmf2003/Homework29#readme",
+    "bugs": {
+        "url": "https://github.com/mmf2003/Homework29/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mmf2003/Homework29.git"
+    },
+    "license": "ISC",
+    "author": "",
+    "type": "commonjs",
+    "main": "main.js",
+    "scripts": {
+        "test": "jest",
+        "start": "node main.js"
+    },
+    "devDependencies": {
+        "jest": "^30.4.2"
+    }
+}

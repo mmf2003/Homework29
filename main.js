@@ -1,18 +1,31 @@
+const Calculator = require("./src/Calculator.js");
+const fetchUser = require("./src/UserApi.js");
+
 //  **Завдання:**
-//     1. Створення проекту: Ініціалізуйте новий проект та налаштуйте середовище для роботи з Jest. 
+//     1. Створення проекту: Ініціалізуйте новий проект та налаштуйте середовище для роботи з Jest.
 // Для цього вам знадобиться створити новий каталог для проекту, ініціалізувати npm (`npm init -y`), встановити Jest як залежність розробки (`npm install --save-dev jest`) та додати в `package.json` скрипт для запуску тестів: `"test": "jest"`.
-//     2. Тестування функції `ageClassification(num)`:** Ваше завдання полягає у написанні тестів для функції `ageClassification(num)`, яка класифікує вік людини. 
+//     2. Тестування функції `ageClassification(num)`:** Ваше завдання полягає у написанні тестів для функції `ageClassification(num)`, яка класифікує вік людини.
 // Тест повинен перевірити коректність роботи функції для всіх вказаних у прикладі діапазонів віку.
 
 function ageClassification(num) {
-  return num < 0 ? null :
-    num <= 24 ? 'Дитинство' :
-      num <= 44 ? 'Молодість' :
-        num <= 65 ? 'Зрілість' :
-          num <= 75 ? 'Старість' :
-            num <= 90 ? 'Довголіття' :
-              num <= 122 ? 'Рекорд' : null
+    return num < 0
+        ? null
+        : num <= 24
+          ? "Дитинство"
+          : num <= 44
+            ? "Молодість"
+            : num <= 65
+              ? "Зрілість"
+              : num <= 75
+                ? "Старість"
+                : num <= 90
+                  ? "Довголіття"
+                  : num <= 122
+                    ? "Рекорд"
+                    : null;
 }
+
+console.log("test log");
 
 // console.log('    -1 :', ageClassification(-1)) // -1 : null
 // console.log('     0 :', ageClassification(0)) // 0 : null
@@ -31,45 +44,53 @@ function ageClassification(num) {
 // console.log('122.01 :', ageClassification(122.01)) // 122.01 : null
 // console.log('   150 :', ageClassification(150)) // 150 : null
 
-
-// 3. Тестування функції weekFn(cond): Напишіть тести для функції weekFn(cond), що повертає назву дня тижня за заданим числом. 
+// 3. Тестування функції weekFn(cond): Напишіть тести для функції weekFn(cond), що повертає назву дня тижня за заданим числом.
 // Тест повинен переконатися, що функція коректно повертає назви для чисел від 1 до 7, та повертає null для невідповідних значень (наприклад, 9, 1.5, '2').
 
 function weekFn(cond) {
-  let str = ''
+    let str = "";
 
-  switch (cond) {
-    case 1:
-      str = 'Понеділок'
-      break
-    case 2:
-      str = 'Вівторок'
-      break
-    case 3:
-      str = 'Середа'
-      break
-    case 4:
-      str = 'Четвер'
-      break
-    case 5:
-      str = 'П\'ятниця'
-      break
-    case 6:
-      str = 'Субота'
-      break
-    case 7:
-      str = 'Неділя'
-      break
-    default:
-      str = null
-  }
+    switch (cond) {
+        case 1:
+            str = "Понеділок";
+            break;
+        case 2:
+            str = "Вівторок";
+            break;
+        case 3:
+            str = "Середа";
+            break;
+        case 4:
+            str = "Четвер";
+            break;
+        case 5:
+            str = "П'ятниця";
+            break;
+        case 6:
+            str = "Субота";
+            break;
+        case 7:
+            str = "Неділя";
+            break;
+        default:
+            str = null;
+    }
 
-  return str
+    return str;
 }
 
-console.log(weekFn(1))   // 'Понеділок'
-console.log(weekFn(3))   // 'Середа'
-console.log(weekFn(7))   // 'Неділя'
-console.log(weekFn(9))   // null
-console.log(weekFn(1.5)) // null
-console.log(weekFn('2')) // null
+console.log(weekFn(1)); // 'Понеділок'
+console.log(weekFn(3)); // 'Середа'
+console.log(weekFn(7)); // 'Неділя'
+console.log(weekFn(9)); // null
+console.log(weekFn(1.5)); // null
+console.log(weekFn("2")); // null
+
+const calc = new Calculator();
+
+console.log(calc.add(3, 8));
+console.log(calc.substract(3, 8));
+console.log(calc.devide(3, 8));
+console.log(calc.multiply(3, 8));
+
+console.log(fetchUser().then((res) => console.log(res)));
